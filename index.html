@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Taekwondo Kyorugi Olympic 2D Pixel Art</title>
+
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="fighter-panel chung">
+        <div class="score-num" id="hud-chung-score">00</div>
+        <div class="fighter-meta">
+          <div class="meta-top-row">
+            <span style="font-weight:900; color:#60a5fa;">CHUNG (BIRU)</span>
+            <div class="round-dots">
+              <span class="dot" id="chung-r1"></span>
+              <span class="dot" id="chung-r2"></span>
+            </div>
+          </div>
+          <div class="gauge-row">
+            <div class="gauge-track" title="Stamina CHUNG">
+              <div class="gauge-fill stamina" id="hud-chung-stam"></div>
+            </div>
+            <div class="gauge-track" title="Keseimbangan Kuda-Kuda CHUNG">
+              <div class="gauge-fill balance" id="hud-chung-bal"></div>
+            </div>
+          </div>
+          <div class="sub-status-row">
+            <span style="color:#93c5fd;">GJ: <strong id="hud-chung-gj">0</strong>/5</span>
+            <span class="bal-tag" id="hud-chung-bal-text">STABIL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-clock">
+        <div class="clock-row">
+          <span class="round-badge" id="hud-round-label">ROUND 1 / 3</span>
+          <div class="timer-display" id="hud-timer">01:00</div>
+        </div>
+        <div class="diff-switcher" id="top-diff-switcher">
+          <button type="button" class="diff-btn" data-diff="normal">NORMAL</button>
+          <button type="button" class="diff-btn active" data-diff="hard">HARD</button>
+          <button type="button" class="diff-btn" data-diff="olympic">OLYMPIC</button>
+          <button type="button" class="diff-btn" data-diff="legend">LEGEND</button>
+          <button type="button" class="mini-btn" id="btn-open-guide">PANDUAN</button>
+        </div>
+      </div>
+
+      <div class="fighter-panel hong">
+        <div class="fighter-meta">
+          <div class="meta-top-row">
+            <span style="font-weight:900; color:#f87171;">HONG (AI)</span>
+            <div class="round-dots">
+              <span class="dot" id="hong-r1"></span>
+              <span class="dot" id="hong-r2"></span>
+            </div>
+          </div>
+          <div class="gauge-row">
+            <div class="gauge-track" title="Stamina HONG">
+              <div class="gauge-fill stamina" id="hud-hong-stam"></div>
+            </div>
+            <div class="gauge-track" title="Keseimbangan Kuda-Kuda HONG">
+              <div class="gauge-fill balance" id="hud-hong-bal"></div>
+            </div>
+          </div>
+          <div class="sub-status-row">
+            <span style="color:#fca5a5;">GJ: <strong id="hud-hong-gj">0</strong>/5</span>
+            <span class="bal-tag" id="hud-hong-bal-text">STABIL</span>
+          </div>
+        </div>
+        <div class="score-num" id="hud-hong-score">00</div>
+      </div>
+    </header>
+
+    <main class="arena-wrapper">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="480" height="270"></canvas>
+
+        <div class="overlay-screen" id="overlay-screen">
+          <div class="overlay-kicker" id="overlay-kicker">WORLD TAEKWONDO OLYMPIC KYORUGI</div>
+          <h1 class="overlay-title" id="overlay-title">KEJUARAAN TAEKWONDO PIXEL</h1>
+          <p class="overlay-desc" id="overlay-desc">
+            Bertandinglah sebagai <strong>CHUNG (Biru)</strong> melawan <strong>HONG (Merah)</strong> dalam format <strong>Best of 3 Rounds</strong>.
+            Kelola <strong>Stamina</strong> &amp; <strong>Keseimbangan (Balance)</strong>: jika terkena tendangan saat posisi tidak seimbang atau melayang di udara, petarung akan <strong>terjatuh (Knockdown)</strong> dan mendapat penalti <strong>Gam-jeom (+1 poin lawan)</strong>!
+          </p>
+          <div class="overlay-diff-row" id="overlay-diff-row">
+            <button type="button" class="overlay-diff-btn" data-diff="normal">NORMAL (Dasar)</button>
+            <button type="button" class="overlay-diff-btn active" data-diff="hard">HARD (Nasional)</button>
+            <button type="button" class="overlay-diff-btn" data-diff="olympic">OLYMPIC (WT Pro)</button>
+            <button type="button" class="overlay-diff-btn" data-diff="legend">LEGEND (Grand Slam)</button>
+          </div>
+          <button type="button" class="primary-cta" id="btn-start-match">MULAI PERTANDINGAN (SIJAK!)</button>
+        </div>
+
+        <div id="guide-modal" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:6px;">
+            <strong style="color:#fbbf24;">PANDUAN FISIKA KESEIMBANGAN, STAMINA, PERTAHANAN &amp; 9 JURUS KYORUGI</strong>
+            <button type="button" class="mini-btn" id="btn-close-guide">TUTUP</button>
+          </div>
+          <p style="margin-top:6px; color:#cbd5e1; line-height:1.45;">
+            • <strong style="color:#38bdf8;">Fisika Keseimbangan &amp; Jatuh (Knockdown):</strong> Keseimbangan menurun sementara saat melompat, melakukan <em>Step</em>, atau saat jurus putar/tinggi meleset. Jika terkena tendangan saat tidak seimbang, atlet terjatuh ke matras dan Wasit memberikan <strong>Gam-jeom (+1 poin lawan)</strong>.<br />
+            • <strong style="color:#34d399;">Manajemen Stamina:</strong> Melompat, <em>Step</em>, dan tendangan tinggi/putar menguras stamina. Jaga kuda-kuda netral (<em>Olympic Stance</em>) untuk memulihkan napas.<br />
+            • <strong style="color:#60a5fa;">Blok Kaki (S) &amp; Blok Kepala (X):</strong> Gunakan Blok Kaki untuk menahan serangan tengah, dan Blok Kepala untuk menangkis serangan atas/putar.
+          </p>
+          <div class="guide-grid" id="guide-grid-items"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-dock">
+      <div class="move-nav-row">
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn" id="btn-left">◀ MUNDUR (A)</button>
+          <button type="button" class="ctrl-btn" id="btn-right">MAJU ▶ (D)</button>
+          <button type="button" class="ctrl-btn jump" id="btn-jump">LOMPAT (W)</button>
+          <button type="button" class="ctrl-btn block-leg" id="btn-block-leg">BLOK KAKI (S)</button>
+          <button type="button" class="ctrl-btn block-head" id="btn-block-head">BLOK KEPALA (X)</button>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn step1" id="btn-step1-back">STEP 1x ◀ (Q)</button>
+          <button type="button" class="ctrl-btn step1" id="btn-step1-fwd">STEP 1x ▶ (E)</button>
+          <button type="button" class="ctrl-btn step2" id="btn-step2-back">STEP 2x ◀ (Z)</button>
+          <button type="button" class="ctrl-btn step2" id="btn-step2-fwd">STEP 2x ▶ (C)</button>
+          <span class="step-status-pill" id="hud-step-status">STEP: 2/2</span>
+        </div>
+      </div>
+
+      <div class="moves-grid" id="moves-grid"></div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
